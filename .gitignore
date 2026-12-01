@@ -1,0 +1,7 @@
+# Puzzle inputs and text are Advent of Code's property - do not redistribute.
+days/**/input.txt
+days/**/puzzle.md
+days/**/examples/
+.env
+node_modules/
+.DS_Store

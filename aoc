@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Thin wrapper so you can type `./aoc fetch 1` instead of `npm run fetch -- 1`.
+set -euo pipefail
+cd "$(dirname "$0")"
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  fetch)  node scripts/fetch.ts "$@" ;;
+  solve)  node scripts/run.ts "$@" ;;
+  submit) node scripts/submit.ts "$@" ;;
+  test)   node --test 'days/**/*.test.ts' 'tests/*.test.ts' "$@" ;;
+  *)      echo "usage: ./aoc {fetch|solve|submit|test} [year] <day> [part] [--flags]" ; exit 1 ;;
+esac

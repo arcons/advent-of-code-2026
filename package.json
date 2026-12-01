@@ -1,0 +1,20 @@
+{
+  "name": "advent-of-code",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Advent of Code workspace: pulls puzzles, inputs and examples; runs and submits answers.",
+  "engines": { "node": ">=22.6.0" },
+  "scripts": {
+    "fetch": "node scripts/fetch.ts",
+    "solve": "node scripts/run.ts",
+    "submit": "node scripts/submit.ts",
+    "test": "node --test 'days/**/*.test.ts' 'tests/*.test.ts'",
+    "test:watch": "node --test --watch 'days/**/*.test.ts' 'tests/*.test.ts'",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.8.3"
+  }
+}

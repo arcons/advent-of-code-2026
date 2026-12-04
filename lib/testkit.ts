@@ -38,9 +38,12 @@ export function readExpected(dir: string): Expected {
 export function runExampleTests(
   metaUrl: string,
   solvers: { part1?: Solver; part2?: Solver },
+  imported?: Expected,
 ): void {
   const dir = dirname(fileURLToPath(metaUrl));
-  const expected = readExpected(dir);
+  // Prefer the statically imported JSON: it puts expected.json in the module
+  // graph, so `node --test --watch` re-runs when you fill an answer in.
+  const expected = imported ?? readExpected(dir);
 
   for (const part of [1, 2] as const) {
     const solver = solvers[`part${part}`];

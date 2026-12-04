@@ -22,5 +22,18 @@ export function part1(input: string): number | string {
 
 export function part2(input: string): number | string {
   console.log("input", lines(input));
-  throw new Error("part2 not implemented");
+  const allNumbers = numbers(input);
+  const mapCount = new Map<number, number>();
+  for (const n of allNumbers) {
+    mapCount.set(n, (mapCount.get(n) || 0) + 1);
+  }
+  // Get the three most common numbers and their counts
+  const mostCommon = [...mapCount.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(3, mapCount.size);
+  console.log("mostCommon", mostCommon);
+  // multiple the three most common numbers together
+  const product = mostCommon.reduce((acc, [num]) => acc * num, 1);
+  console.log("product", product);
+  return product;
 }

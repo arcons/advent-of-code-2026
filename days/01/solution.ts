@@ -30,7 +30,7 @@ export function part2(input: string): number | string {
   // Get the three most common numbers and their counts
   const mostCommon = [...mapCount.entries()]
     .sort((a, b) => b[1] - a[1])
-    .slice(3, mapCount.size);
+    .slice(-3, mapCount.size);
   console.log("mostCommon", mostCommon);
   // multiple the three most common numbers together
   const product = mostCommon.reduce((acc, [num]) => acc * num, 1);

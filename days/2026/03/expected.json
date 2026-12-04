@@ -1,0 +1,90 @@
+{
+  "part1": [
+    {
+      "example": "01.txt",
+      "answer": null
+    },
+    {
+      "example": "02.txt",
+      "answer": null
+    },
+    {
+      "example": "03.txt",
+      "answer": null
+    },
+    {
+      "example": "04.txt",
+      "answer": null
+    },
+    {
+      "example": "05.txt",
+      "answer": null
+    },
+    {
+      "example": "06.txt",
+      "answer": null
+    },
+    {
+      "example": "07.txt",
+      "answer": null
+    },
+    {
+      "example": "08.txt",
+      "answer": null
+    },
+    {
+      "example": "09.txt",
+      "answer": null
+    },
+    {
+      "example": "10.txt",
+      "answer": null
+    }
+  ],
+  "part2": [
+    {
+      "example": "01.txt",
+      "answer": null
+    },
+    {
+      "example": "02.txt",
+      "answer": null
+    },
+    {
+      "example": "03.txt",
+      "answer": null
+    },
+    {
+      "example": "04.txt",
+      "answer": null
+    },
+    {
+      "example": "05.txt",
+      "answer": null
+    },
+    {
+      "example": "06.txt",
+      "answer": null
+    },
+    {
+      "example": "07.txt",
+      "answer": null
+    },
+    {
+      "example": "08.txt",
+      "answer": null
+    },
+    {
+      "example": "09.txt",
+      "answer": null
+    },
+    {
+      "example": "10.txt",
+      "answer": null
+    }
+  ],
+  "input": {
+    "part1": null,
+    "part2": null
+  }
+}

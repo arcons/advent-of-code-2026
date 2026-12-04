@@ -2,6 +2,9 @@ import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
 
+/** This repo is for one year. Change it here if you ever reuse it. */
+export const YEAR = 2026;
+
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Minimal .env loader: KEY=VALUE lines, # comments, optional quotes. */
@@ -39,13 +42,4 @@ export function session(): string {
 export function userAgent(): string {
   loadEnv();
   return process.env.AOC_USER_AGENT?.trim() || 'github.com/advent-of-code-runner (zero-dep node client)';
-}
-
-export function defaultYear(): number {
-  loadEnv();
-  const fromEnv = process.env.AOC_YEAR?.trim();
-  if (fromEnv) return Number(fromEnv);
-  const now = new Date();
-  // Puzzles for year N unlock in December of year N.
-  return now.getMonth() === 11 ? now.getFullYear() : now.getFullYear() - 1;
 }

@@ -5,39 +5,30 @@ import { ROOT } from './config.ts';
 
 export type Part = 1 | 2;
 
-export async function loadSolvers(year: number, day: number) {
-  const p = paths(year, day);
+export async function loadSolvers(day: number) {
+  const p = paths(day);
   if (!existsSync(p.solution)) {
-    throw new Error(`No solution at ${relative(ROOT, p.solution)} — run \`npm run fetch -- ${year} ${day}\` first.`);
+    throw new Error(`No solution at ${relative(ROOT, p.solution)} — run \`./aoc fetch ${day}\` first.`);
   }
   return (await import(p.solution)) as Record<string, ((input: string) => unknown) | undefined>;
 }
 
-export function readInput(year: number, day: number, example?: string): string {
-  const p = paths(year, day);
+export function readInput(day: number, example?: string): string {
+  const p = paths(day);
   const file = example ? join(p.examples, example.endsWith('.txt') ? example : `${example}.txt`) : p.input;
-  if (!existsSync(file)) {
-    throw new Error(`Missing ${relative(ROOT, file)} — run \`npm run fetch -- ${year} ${day}\`.`);
-  }
+  if (!existsSync(file)) throw new Error(`Missing ${relative(ROOT, file)} — run \`./aoc fetch ${day}\`.`);
   return readFileSync(file, 'utf8');
 }
 
-export async function solve(
-  year: number,
-  day: number,
-  part: Part,
-  example?: string,
-): Promise<{ answer: string; ms: number }> {
-  const solvers = await loadSolvers(year, day);
+export async function solve(day: number, part: Part, example?: string): Promise<{ answer: string; ms: number }> {
+  const solvers = await loadSolvers(day);
   const fn = solvers[`part${part}`];
   if (typeof fn !== 'function') throw new Error(`solution.ts does not export part${part}`);
-  const input = readInput(year, day, example);
+  const input = readInput(day, example);
   const t0 = performance.now();
   const answer = fn(input);
   const ms = performance.now() - t0;
-  if (answer === undefined || answer === null || answer === '') {
-    throw new Error(`part${part} returned nothing`);
-  }
+  if (answer === undefined || answer === null || answer === '') throw new Error(`part${part} returned nothing`);
   return { answer: String(answer), ms };
 }
 

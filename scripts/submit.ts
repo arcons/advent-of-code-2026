@@ -2,9 +2,9 @@
 /**
  * Run a part and post the answer to adventofcode.com.
  *
- *   npm run submit -- 1 1                # day 1 part 1, asks before posting
- *   npm run submit -- 2026 1 2 --yes     # no prompt
- *   npm run submit -- 1 1 --answer=1234  # post a value instead of running code
+ *   ./aoc submit 1 1                # asks before posting
+ *   ./aoc submit 1 2 --yes          # no prompt
+ *   ./aoc submit 1 1 --answer=1234  # post a value instead of running code
  *
  * On a correct answer it records the answer in expected.json (so the test
  * suite locks it in) and re-fetches the puzzle to pull down part 2.
@@ -24,20 +24,20 @@ interface Attempt { part: 1 | 2; answer: string; verdict: string; at: string }
 
 async function main(): Promise<void> {
   const argv = process.argv.slice(2);
-  const { year, day, part, flags } = parseArgs(argv, { wantPart: true });
-  const p = paths(year, day);
+  const { day, part, flags } = parseArgs(argv, { wantPart: true });
+  const p = paths(day);
   const override = argv.find((a) => a.startsWith('--answer'))?.split('=')[1];
 
   const expected = readExpected(p.dir);
   const already = expected.input?.[`part${part!}`];
   if (already !== null && already !== undefined && !flags.has('force')) {
-    console.log(`part${part} of ${year} day ${day} is already solved (${already}). Pass --force to submit anyway.`);
+    console.log(`part${part} of day ${day} is already solved (${already}). Pass --force to submit anyway.`);
     return;
   }
 
   let answer = override;
   if (!answer) {
-    const r = await solve(year, day, part!, undefined);
+    const r = await solve(day, part!, undefined);
     answer = r.answer;
     console.log(`part${part} → ${answer}   (${fmtMs(r.ms)})`);
   }
@@ -51,25 +51,25 @@ async function main(): Promise<void> {
 
   if (!flags.has('yes')) {
     const rl = createInterface({ input: process.stdin, output: process.stdout });
-    const ok = await rl.question(`Submit ${answer} for ${year} day ${day} part ${part}? [y/N] `);
+    const ok = await rl.question(`Submit ${answer} for day ${day} part ${part}? [y/N] `);
     rl.close();
     if (!/^y(es)?$/i.test(ok.trim())) return console.log('Not submitted.');
   }
 
-  const verdict = await submitAnswer(year, day, part!, answer);
+  const verdict = await submitAnswer(day, part!, answer);
   attempts.push({ part: part!, answer, verdict: verdict.status, at: new Date().toISOString() });
   writeFileSync(`${p.dir}/attempts.json`, JSON.stringify(attempts, null, 2) + '\n');
 
   switch (verdict.status) {
     case 'correct': {
-      console.log(`★ Correct! ${year} day ${day} part ${part} = ${answer}`);
+      console.log(`★ Correct! day ${day} part ${part} = ${answer}`);
       expected.input ??= { part1: null, part2: null };
       expected.input[`part${part!}`] = answer;
       writeFileSync(p.expected, JSON.stringify(expected, null, 2) + '\n');
       console.log(`  recorded in ${relative(ROOT, p.expected)} — \`npm test\` now guards it`);
       if (part === 1) {
         console.log('  pulling part 2…');
-        await fetchDay(year, day);
+        await fetchDay(day);
       }
       break;
     }
@@ -81,7 +81,7 @@ async function main(): Promise<void> {
       console.log(`⏲ Too soon${verdict.waitSeconds ? ` — wait ${verdict.waitSeconds}s` : ''}. Nothing was counted against you.`);
       break;
     case 'wrong-level':
-      console.log('↯ That part is already done (or part 1 is still open). Re-run `npm run fetch` for this day.');
+      console.log('↯ That part is already done (or part 1 is still open). Re-run `./aoc fetch` for this day.');
       break;
     default:
       console.log(`? Unrecognised response:\n  ${verdict.message.slice(0, 400)}`);

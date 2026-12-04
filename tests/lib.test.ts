@@ -38,16 +38,16 @@ test('html parsing', () => {
 });
 
 test('arg parsing', () => {
-  assert.deepEqual(pick(parseArgs(['2026', '7', '2'])), { year: 2026, day: 7, part: 2 });
-  assert.equal(parseArgs(['2026', '7']).part, undefined);
-  assert.equal(parseArgs(['2026', '7', '--yes']).flags.has('yes'), true);
-  assert.throws(() => parseArgs(['2026', '0']), /Day must be 1-25/);
+  assert.deepEqual(pick(parseArgs(['7', '2'])), { day: 7, part: 2 });
+  assert.equal(parseArgs(['7']).part, undefined);
+  assert.equal(parseArgs(['7', '--yes']).flags.has('yes'), true);
+  assert.throws(() => parseArgs(['0']), /Day must be 1-25/);
+  assert.throws(() => parseArgs(['7', '3']), /Part must be 1 or 2/);
   assert.throws(() => parseArgs([]), /Which day/);
-  const pickYear = parseArgs(['9']).year;
-  assert.ok(pickYear >= 2015, 'falls back to a sensible year');
+  assert.throws(() => parseArgs(['7'], { wantPart: true }), /Which part/);
 });
 
-const pick = (a: ReturnType<typeof parseArgs>) => ({ year: a.year, day: a.day, part: a.part });
+const pick = (a: ReturnType<typeof parseArgs>) => ({ day: a.day, part: a.part });
 
 // The example harness itself: a throwaway day whose part1 answer is known.
 const dir = mkdtempSync(join(tmpdir(), 'aoc-'));

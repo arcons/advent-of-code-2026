@@ -1,4 +1,4 @@
-import { session, userAgent } from './config.ts';
+import { session, userAgent, YEAR } from './config.ts';
 
 const BASE = 'https://adventofcode.com';
 
@@ -32,9 +32,9 @@ async function request(path: string, init: RequestInit = {}): Promise<string> {
   return body;
 }
 
-export const fetchPuzzleHtml = (year: number, day: number) => request(`/${year}/day/${day}`);
+export const fetchPuzzleHtml = (day: number) => request(`/${YEAR}/day/${day}`);
 
-export const fetchInput = (year: number, day: number) => request(`/${year}/day/${day}/input`);
+export const fetchInput = (day: number) => request(`/${YEAR}/day/${day}/input`);
 
 export type SubmitVerdict =
   | { status: 'correct'; message: string }
@@ -43,13 +43,8 @@ export type SubmitVerdict =
   | { status: 'wrong-level'; message: string }
   | { status: 'unknown'; message: string };
 
-export async function submitAnswer(
-  year: number,
-  day: number,
-  part: 1 | 2,
-  answer: string,
-): Promise<SubmitVerdict> {
-  const html = await request(`/${year}/day/${day}/answer`, {
+export async function submitAnswer(day: number, part: 1 | 2, answer: string): Promise<SubmitVerdict> {
+  const html = await request(`/${YEAR}/day/${day}/answer`, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ level: String(part), answer }).toString(),

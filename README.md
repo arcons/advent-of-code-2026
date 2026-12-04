@@ -1,35 +1,30 @@
-# Advent of Code
+# Advent of Code 2026
 
-Zero-install workspace for [Advent of Code](https://adventofcode.com). Node 24 runs
-the TypeScript directly and `node --test` runs the tests, so there is nothing to
-build and no runtime dependencies. (`npm install` only adds `tsc` for `npm run typecheck`
-and editor types.)
+Zero-install workspace. Node 24 runs the TypeScript directly and `node --test`
+runs the tests, so there is nothing to build and no runtime dependencies.
+(`npm install` only adds `tsc` for `npm run typecheck` and editor types.)
 
-## Setup
+The year is fixed at 2026 — `YEAR` in `lib/config.ts`. Every command takes a day,
+and sometimes a part. That's it.
 
-Your session cookie lives in `.env` (gitignored, already filled in):
-
-```sh
-cp .env.example .env   # paste the `session` cookie from adventofcode.com
-```
-
-## Daily loop
+## Commands
 
 ```sh
-./aoc fetch 1              # pull puzzle text, your input, examples; scaffold code
-./aoc solve 1              # run both parts against your real input
-./aoc solve 1 --example=01 # run against examples/01.txt
-npm test                   # run every day's example tests
-./aoc submit 1 1           # run part 1 and post the answer (asks first)
+./aoc fetch 4        # pull puzzle, input and examples; scaffold the day
+./aoc fetch --all    # every unlocked day
+./aoc solve 4        # run both parts on your real input
+./aoc solve 4 1      # just part 1
+./aoc solve 4 --example=01
+./aoc test           # every test
+./aoc test 4         # one day
+./aoc watch 4        # one day, re-run on save
+./aoc submit 4 1     # run part 1 and post it (asks first)
 ```
 
-Every command also works as `npm run fetch -- 1`, and takes an explicit year:
-`./aoc fetch 2026 1`. Year defaults to `AOC_YEAR` in `.env`.
-
-## What a day looks like
+## A day
 
 ```
-days/2026/01/
+days/04/
   puzzle.md          the puzzle, as Markdown          (gitignored)
   input.txt          your personal input              (gitignored)
   examples/01.txt    every code block from the puzzle (gitignored)
@@ -40,33 +35,25 @@ days/2026/01/
 ```
 
 Puzzle text and inputs are gitignored: Advent of Code asks that they not be
-redistributed. Your code, and the answers in `expected.json`, are committed.
+redistributed. Your code and `expected.json` are committed.
 
-## How the tests work
+## Tests
 
 `expected.json` pairs each example file with its answer:
 
 ```json
-{ "part1": [{ "example": "01.txt", "answer": 1234 }],
+{ "part1": [{ "example": "01.txt", "answer": 186276 }],
   "part2": [{ "example": "01.txt", "answer": null }],
   "input": { "part1": null, "part2": null } }
 ```
 
-Cases still set to `null` are **skipped**, so the suite is green before you start.
-Read the expected answer out of the puzzle text, drop it in, and the case goes red
-until your solver agrees. When you submit a correct answer it is written into
-`input`, so `npm test` guards the finished day against later refactors.
+`null` means skip, so the suite is green before you start. Put the answer from
+the puzzle text in and the case goes red until your solver agrees.
 
-## Submitting
-
-`./aoc submit <day> <part>` runs your solver, shows the answer, asks for
-confirmation, then posts it. It refuses to resend an answer you already tried,
-refuses a part you have already solved (`--force` overrides), reports AoC's
-"too high"/"too low" hint, honours the cooldown message, and pulls down part 2
-automatically once part 1 is accepted. Add `--yes` to skip the prompt,
-`--answer=1234` to post a value without running code.
+Leave the `input` block alone: `./aoc submit` writes your confirmed answer there
+once AoC accepts it, and from then on `./aoc test` re-runs the real input too.
+Putting an example's answer there will just fail.
 
 ## Helpers
 
-`lib/parse.ts` has the usual suspects — `lines`, `blocks`, `numbers`, `grid`,
-`sum`, `product`. Import what you need; delete what you don't.
+`lib/parse.ts`: `lines`, `blocks`, `numbers`, `grid`, `sum`, `product`.

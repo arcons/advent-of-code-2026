@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Thin wrapper so you can type `./aoc fetch 1` instead of `npm run fetch -- 1`.
+# ./aoc fetch 1 | solve 1 [part] | test [day] | submit 1 1
 set -euo pipefail
 cd "$(dirname "$0")"
 cmd="${1:-help}"; shift || true
@@ -7,6 +7,19 @@ case "$cmd" in
   fetch)  node scripts/fetch.ts "$@" ;;
   solve)  node scripts/run.ts "$@" ;;
   submit) node scripts/submit.ts "$@" ;;
-  test)   node --test 'days/**/*.test.ts' 'tests/*.test.ts' "$@" ;;
-  *)      echo "usage: ./aoc {fetch|solve|submit|test} [year] <day> [part] [--flags]" ; exit 1 ;;
+  test)
+    if [[ "${1:-}" =~ ^[0-9]+$ ]]; then
+      day=$(printf '%02d' "$1"); shift
+      node --test "days/$day/solution.test.ts" "$@"
+    else
+      node --test 'days/**/*.test.ts' 'tests/*.test.ts' "$@"
+    fi ;;
+  watch)
+    if [[ "${1:-}" =~ ^[0-9]+$ ]]; then
+      day=$(printf '%02d' "$1"); shift
+      node --test --watch "days/$day/solution.test.ts" "$@"
+    else
+      node --test --watch 'days/**/*.test.ts' 'tests/*.test.ts' "$@"
+    fi ;;
+  *)      echo "usage: ./aoc {fetch|solve|test|watch|submit} <day> [part] [--flags]"; exit 1 ;;
 esac

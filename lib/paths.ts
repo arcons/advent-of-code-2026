@@ -3,12 +3,8 @@ import { ROOT } from './config.ts';
 
 export const pad = (day: number) => String(day).padStart(2, '0');
 
-export function dayDir(year: number, day: number): string {
-  return join(ROOT, 'days', String(year), pad(day));
-}
-
-export const paths = (year: number, day: number) => {
-  const dir = dayDir(year, day);
+export const paths = (day: number) => {
+  const dir = join(ROOT, 'days', pad(day));
   return {
     dir,
     solution: join(dir, 'solution.ts'),
